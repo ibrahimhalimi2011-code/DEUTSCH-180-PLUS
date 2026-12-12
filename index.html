@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEUTSCH 180+</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white}
+header{padding:22px;background:#17243a;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#f5c542}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#17243a}
+button{border:0;border-radius:10px;padding:12px 16px;background:#263750;color:white;cursor:pointer;font-size:15px}
+button.active,.main{background:#e6b936;color:#101827;font-weight:bold}
+main{padding:18px;max-width:900px;margin:auto}
+.card{background:#1c2b42;padding:20px;border-radius:16px;margin:15px 0}
+h1,h2{color:#f5c542}
+.progress{height:12px;background:#34445b;border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0;background:#e6b936}
+.lesson{padding:14px;background:#263750;border-radius:12px;margin:10px 0}
+.word{font-size:25px;color:#f5c542}
+#content{min-height:300px}
+footer{text-align:center;color:#9eabc0;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🇩🇪 DEUTSCH 180+</div>
+<div>المستوى: A1</div>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">الرئيسية</button>
+<button onclick="show('lessons',this)">الدروس</button>
+<button onclick="show('quiz',this)">الاختبارات</button>
+<button onclick="show('plan',this)">خطة 180 يوماً</button>
+</nav>
+
+<main id="content"></main>
+
+<footer>DEUTSCH 180+ · تعلم الألمانية خطوة بخطوة 🇩🇪</footer>
+
+<script>
+let completed=Number(localStorage.getItem('completed')||0);
+let day=Number(localStorage.getItem('day')||1);
+
+function home(){
+return `
+<h1>مرحباً بك في DEUTSCH 180+ 👋</h1>
+<div class="card">
+<h2>رحلتك لتعلم الألمانية تبدأ هنا!</h2>
+<p>تعلم الألمانية من الصفر حتى مستوى متقدم خلال 180 يوماً.</p>
+</div>
+<div class="card">
+<h2>تقدمك اليومي</h2>
+<p>${completed} درس مكتمل</p>
+<div class="progress"><div style="width:${Math.min(completed/180*100,100)}%"></div></div>
+<p>اليوم ${day} من 180</p>
+</div>
+<div class="card">
+<h2>🎯 درس اليوم</h2>
+<p>تعلم التحيات والتعريف بالنفس.</p>
+<button class="main" onclick="show('lessons')">ابدأ التعلم</button>
+</div>`;
+}
+
+function lessons(){
+return `
+<h1>📚 الدروس الألمانية</h1>
+<div class="card">
+<h2>اليوم الأول - التحيات</h2>
+<div class="lesson"><div class="word">Hallo</div>مرحباً</div>
+<div class="lesson"><div class="word">Guten Morgen</div>صباح الخير</div>
+<div class="lesson"><div class="word">Guten Abend</div>مساء الخير</div>
+<div class="lesson"><div class="word">Danke</div>شكراً</div>
+<div class="lesson"><div class="word">Auf Wiedersehen</div>إلى اللقاء</div>
+<button class="main" onclick="completeLesson()">إكمال الدرس ✓</button>
+</div>`;
+}
+
+function quiz(){
+return `
+<h1>🧠 اختبر معلوماتك</h1>
+<div class="card">
+<h2>ماذا تعني كلمة Danke؟</h2>
+<button onclick="answer(false)">مرحباً</button>
+<button onclick="answer(true)">شكراً</button>
+<button onclick="answer(false)">إلى اللقاء</button>
+<p id="result"></p>
+</div>`;
+}
+
+function answer(correct){
+document.getElementById('result').innerText=
+correct?'ممتاز! إجابة صحيحة 🎉':'حاول مرة أخرى!';
+}
+
+function plan(){
+return `
+<h1>📅 خطة 180 يوماً</h1>
+<div class="card">
+<h2>المستويات التعليمية</h2>
+<p>الأيام 1–30: أساسيات A1</p>
+<p>الأيام 31–60: تطوير A1</p>
+<p>الأيام 61–90: مستوى A2</p>
+<p>الأيام 91–120: مستوى B1</p>
+<p>الأيام 121–150: مستوى B2</p>
+<p>الأيام 151–180: تطوير متقدم ومراجعة</p>
+</div>`;
+}
+
+function completeLesson(){
+if(completed<180){
+completed++;
+day=Math.min(day+1,180);
+localStorage.setItem('completed',completed);
+localStorage.setItem('day',day);
+}
+show('home');
+}
+
+function show(page,btn){
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+document.getElementById('content').innerHTML=
+page==='home'?home():
+page==='lessons'?lessons():
+page==='quiz'?quiz():plan();
+}
+
+show('home');
+</script>
+</body>
+</html>
